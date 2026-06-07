@@ -1,0 +1,154 @@
+<!-- What is position?
+
+It controls how an element is placed on the page.
+
+And once you use it, you unlock:
+👉 top, right, bottom, left (movement controls)
+
+🔥 Types of Position
+1. position: static (default)
+div {
+  position: static;
+}
+Default behavior
+❌ top/left won’t work
+Follows normal flow
+
+🧠 Think: “I go where HTML puts me”
+
+2. position: relative
+div {
+  position: relative;
+  top: 20px;
+  left: 20px;
+}
+Moves relative to its original position
+Original space is still reserved
+
+🧠 Think: “I shift… but my ghost stays”
+
+3. position: absolute
+.parent {
+  position: relative;
+}
+
+.child {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+Positioned relative to nearest positioned parent
+❌ Removed from normal flow
+
+🧠 Think: “I escape and stick to my parent”
+
+4. position: fixed
+div {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+Stays fixed on screen
+Doesn’t move on scroll
+
+🧠 Think: “I’m glued to the screen”
+
+5. position: sticky
+div {
+  position: sticky;
+  top: 0;
+}
+Acts like relative → until scroll
+Then behaves like fixed
+
+🧠 Think: “I stick when needed”
+
+⚡ Important Properties
+top: 10px;
+left: 20px;
+right: 0;
+bottom: 0;
+z-index: 10;
+z-index → controls stacking (who is on top) -->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+
+body{
+    height:2000px;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+}
+
+/* STATIC */
+.static{
+    background:gray;
+    padding:10px;
+}
+
+/* RELATIVE */
+.relative{
+    position: relative;
+    top:20px;
+    left:20px;
+    background:blue;
+    padding:10px;
+}
+
+/* ABSOLUTE */
+.parent{
+    position: relative;
+    height:150px;
+    background:#1e293b;
+    margin:20px;
+}
+
+.absolute{
+    position: absolute;
+    top:10px;
+    right:10px;
+    background:red;
+    padding:10px;
+}
+
+/* FIXED */
+.fixed{
+    position: fixed;
+    bottom:20px;
+    right:20px;
+    background:green;
+    padding:10px;
+}
+
+/* STICKY */
+.sticky{
+    position: sticky;
+    top:0;
+    background:purple;
+    padding:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2 class="static">Static (default)</h2>
+
+<div class="relative">Relative moved</div>
+
+<div class="parent">
+    Parent
+    <div class="absolute">Absolute</div>
+</div>
+
+<div class="sticky">Sticky Header</div>
+
+<p>Scroll down to see sticky & fixed effect...</p>
+
+<div class="fixed">Fixed Button</div>
+
+</body>
+</html>

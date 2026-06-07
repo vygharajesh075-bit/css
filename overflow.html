@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    font-family:Arial;
+}
+
+/* COMMON BOX */
+.box{
+    width:200px;
+    margin:20px auto;
+    padding:10px;
+    border:2px solid white;
+}
+
+/* ONLY OVERFLOW */
+.hidden{
+    overflow: hidden;
+}
+
+/* TEXT OVERFLOW ELLIPSIS */
+.ellipsis{
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border-color: cyan;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Overflow vs Text Overflow</h2>
+
+<div class="box hidden">
+This is a very long text that gets cut without any indication.
+</div>
+
+<div class="box ellipsis">
+This is a very long text that shows dots when it overflows.
+</div>
+
+</body>
+</html>
